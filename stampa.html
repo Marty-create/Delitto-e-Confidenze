@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jazz &amp; Confidenze — Kit QR &amp; Targhette</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body { font-family: Georgia, serif; background: #f4efe6; color: #1a1612; margin: 0; padding: 18px; }
+    .bar { max-width: 860px; margin: 0 auto 18px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    input, button { padding: 9px 12px; border-radius: 8px; border: 1px solid #6e5d3f; font-size: 0.95rem; }
+    button { background: #1a1612; color: #f4efe6; font-weight: 700; cursor: pointer; }
+    h2 { max-width: 860px; margin: 24px auto 10px; font-size: 1.15rem; border-bottom: 1px solid #6e5d3f; padding-bottom: 4px; }
+    .qr-grid { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .qr-card { border: 2px solid #1a1612; border-radius: 10px; padding: 12px; background: #fffdf9; display: flex; gap: 12px; align-items: center; break-inside: avoid; }
+    .qr-box { width: 96px; height: 96px; flex-shrink: 0; }
+    .tag-grid { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .tag { border: 1.5px dashed #1a1612; border-radius: 8px; padding: 18px 8px; text-align: center; background: #fffdf9; font-weight: 700; font-size: 1rem; break-inside: avoid; }
+    .small { font-size: 0.78rem; color: #5b4d38; margin-top: 4px; }
+    @media print { .bar { display: none; } body { background: #fff; padding: 0; } }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <label>URL app: <input id="url" value="https://TUO-SITO.netlify.app/" size="28" /></label>
+    <label>Stanza: <input id="room" value="JAZZ" maxlength="6" size="6" style="text-transform:uppercase" /></label>
+    <button onclick="build()">Aggiorna QR</button>
+    <button onclick="window.print()">Scarica / Stampa PDF</button>
+  </div>
+
+  <h2>1. Cartellini QR Oggetti (8)</h2>
+  <div id="qr-grid" class="qr-grid"></div>
+
+  <h2>2. Targhette Personaggi (solo nome)</h2>
+  <div id="tag-grid" class="tag-grid"></div>
+
+  <script>
+    const ITEMS = [
+      { id: "microcamera", label: "Microcamera", room: "Studio", tag: "Occultabile (max 2)" },
+      { id: "taccuino", label: "Taccuino", room: "Veranda", tag: "Occultabile (max 2)" },
+      { id: "cassaforte", label: "Verbale Cassaforte", room: "Studio", tag: "NON disattivabile" },
+      { id: "bicchiere", label: "Bicchiere & fazzoletto", room: "Soglia", tag: "NON disattivabile" },
+      { id: "spartito", label: "Spartito swing", room: "Salotto", tag: "Esca" },
+      { id: "fioraio", label: "Ricevuta fioraio", room: "Ingresso", tag: "Esca" },
+      { id: "bourbon", label: "Bottiglia bourbon", room: "Credenza", tag: "Esca" },
+      { id: "biglietto", label: "Biglietto treno", room: "Corridoio", tag: "Esca" }
+    ];
+    const NAMES = [
+      "Colonnello Arthur Sterling", "Julian Sterling", "Carlo Moretti", "Hans Bauer",
+      "Celeste Vance", "Clara Sterling", "Nora Gallagher", "Iris Beaumont"
+    ];
+    function build() {
+      const base = document.getElementById("url").value.trim().replace(/\/+$/, "");
+      const room = (document.getElementById("room").value.trim() || "JAZZ").toUpperCase();
+      const qg = document.getElementById("qr-grid"); qg.innerHTML = "";
+      ITEMS.forEach(it => {
+        const card = document.createElement("div"); card.className = "qr-card";
+        const box = document.createElement("div"); box.className = "qr-box";
+        card.appendChild(box);
+        card.innerHTML += `<div><strong>${it.label}</strong><div class="small">${it.room} · ${it.tag}</div><div class="small">Stanza ${room}</div></div>`;
+        qg.appendChild(card);
+        new QRCode(box, { text: `${base}/?room=${encodeURIComponent(room)}&item=${encodeURIComponent(it.id)}`, width: 96, height: 96 });
+      });
+      document.getElementById("tag-grid").innerHTML = NAMES.map(n => `<div class="tag">${n}</div>`).join("");
+    }
+    build();
+  </script>
+</body>
+</html>

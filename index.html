@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jazz &amp; Confidenze — 1940</title>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #151311;
+      --paper: #efe6d5;
+      --paper-2: #e4d8c1;
+      --ink: #1e1915;
+      --ink-muted: #5b5043;
+      --brass: #b8923a;
+      --line: rgba(30, 25, 21, 0.22);
+      --line-light: rgba(239, 230, 213, 0.18);
+      --crimson: #8f2d24;
+      --sage: #256347;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      background: var(--bg);
+      color: var(--paper);
+      min-height: 100vh;
+      padding-bottom: 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 520px; margin: 0 auto; padding: 18px 16px; }
+    h1, h2, h3 { margin: 0 0 8px; font-weight: 700; letter-spacing: 0.03em; }
+
+    .brand {
+      text-align: center;
+      padding: 12px 8px 16px;
+      border-bottom: 1px solid var(--line-light);
+      margin-bottom: 16px;
+    }
+    .brand h1 {
+      color: var(--paper);
+      font-size: 1.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+    .brand p {
+      color: var(--brass);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin: 6px 0 0;
+    }
+
+    .card {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--brass);
+      outline: 3px solid var(--paper);
+      outline-offset: -6px;
+      border-radius: 4px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin: 12px 0 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+      background: var(--paper-2);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.96rem;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--ink); }
+
+    button {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 3px;
+      border: 1px solid var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:active { transform: translateY(1px); }
+
+    .btn-gold { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .btn-dark { background: transparent; color: var(--ink); border-color: var(--ink); }
+    .btn-green { background: var(--sage); color: #f8f4ec; border-color: var(--sage); }
+    .btn-red { background: var(--crimson); color: #f8f4ec; border-color: var(--crimson); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; margin-top: 0; width: auto; }
+
+    .row { display: flex; gap: 10px; align-items: flex-end; }
+    .row > * { flex: 1; }
+
+    .room-pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;
+      color: var(--paper);
+      padding: 9px 12px;
+      border-radius: 3px;
+      margin-bottom: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.84rem;
+      border: 1px solid var(--line-light);
+    }
+    .room-pill .btn-dark { color: var(--paper); border-color: var(--line-light); }
+
+    .action-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
+    .big-btn {
+      padding: 18px 16px;
+      font-family: "Palatino Linotype", Georgia, serif;
+      font-size: 1.06rem;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0;
+    }
+    .action-grid .btn-dark { background: var(--paper); color: var(--ink); border-color: var(--brass); }
+    .action-grid .btn-gold { background: var(--brass); color: var(--ink); border-color: var(--brass); }
+
+    .intro-box {
+      background: var(--paper-2);
+      border-left: 3px solid var(--brass);
+      padding: 12px 14px;
+      line-height: 1.58;
+      font-size: 0.94rem;
+      font-style: italic;
+    }
+
+    .field {
+      margin-bottom: 10px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.93rem;
+      line-height: 1.48;
+    }
+    .field:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .field strong {
+      color: var(--ink-muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 2px;
+    }
+
+    .clue-item {
+      background: var(--paper-2);
+      border-left: 3px solid var(--ink);
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .muted { color: var(--ink-muted); font-size: 0.83rem; }
+    .hidden { display: none !important; }
+
+    .side-tab {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: auto;
+      margin: 0;
+      padding: 14px 9px;
+      border-radius: 4px 0 0 4px;
+      background: var(--brass);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      border-right: none;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      letter-spacing: 0.12em;
+      font-size: 0.76rem;
+      z-index: 900;
+    }
+    .side-badge {
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      min-width: 21px;
+      height: 21px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--crimson);
+      color: #f8f4ec;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      writing-mode: horizontal-tb;
+      border: 2px solid var(--bg);
+    }
+
+    .drawer-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 13, 11, 0.72);
+      z-index: 950;
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer-bg.open { display: flex; }
+    .drawer {
+      width: 88%;
+      max-width: 360px;
+      height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      border-left: 2px solid var(--brass);
+      padding: 18px 16px;
+      overflow-y: auto;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 13, 11, 0.78);
+      z-index: 960;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--brass);
+      outline: 3px solid var(--paper);
+      outline-offset: -6px;
+      border-radius: 4px;
+      padding: 20px 18px;
+    }
+
+    .manual-qr { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+    .manual-row { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+    .manual-row input { margin: 0; padding: 9px 10px; font-size: 0.88rem; }
+
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 492px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--brass);
+      border-left: 4px solid var(--ink);
+      padding: 12px 14px;
+      border-radius: 4px;
+      z-index: 999;
+      display: none;
+    }
+
+    a.link-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 3px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 700;
+      margin-top: 9px;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="wrap">
+    <div class="brand">
+      <h1>Jazz &amp; Confidenze</h1>
+      <p>Burlington, 1940 · Cena con Delitto</p>
+    </div>
+
+    <!-- ACCESSO -->
+    <div id="view-entry">
+      <div class="card">
+        <h2>Entra come Giocatore</h2>
+        <label>Codice Stanza</label>
+        <input id="join-code" maxlength="6" placeholder="es. BURL84" style="text-transform:uppercase" />
+        <label>Il tuo nome</label>
+        <input id="join-name" placeholder="es. Marco" />
+        <label>Sesso</label>
+        <select id="join-sex"><option value="M">Uomo</option><option value="F">Donna</option></select>
+        <button class="btn-gold" id="btn-join">Entra nella Stanza</button>
+      </div>
+      <div class="card">
+        <h2>Console Arbitro</h2>
+        <div class="row">
+          <div style="flex:1.4">
+            <label>Codice Stanza</label>
+            <input id="admin-code" maxlength="6" placeholder="Genera o scrivi" style="text-transform:uppercase" />
+          </div>
+          <div style="flex:0.8">
+            <button class="btn-dark" type="button" id="btn-gen-code" style="margin-top:0">Nuovo codice</button>
+          </div>
+        </div>
+        <label>Scegli il tuo PIN Arbitro</label>
+        <input id="admin-pin" type="password" placeholder="Scegli un PIN (es. 4+ cifre)" autocomplete="new-password" />
+        <label>Formato</label>
+        <select id="admin-format">
+          <option value="8">8 Giocatori (4M / 4F · complice attivo)</option>
+          <option value="6">6 Giocatori (3M / 3F · senza complice)</option>
+        </select>
+        <label><input type="checkbox" id="admin-plays" checked style="width:auto;margin-right:6px" />Partecipo anche come giocatore (non-colpevole)</label>
+        <button class="btn-dark" id="btn-admin-open">Crea / Apri Console</button>
+      </div>
+      <div class="card" style="padding:14px 18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <span class="muted" style="color:var(--ink)">Prima volta? Leggi come preparare stampa e stanza.</span>
+          <button class="btn-dark btn-sm" type="button" id="btn-open-guide-entry">Guida</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GIOCATORE -->
+    <div id="view-player" class="hidden">
+      <div class="room-pill">
+        <span>Stanza <strong id="p-room-code" style="color:var(--brass)"></strong> · <span id="p-player-name"></span></span>
+        <button class="btn-dark btn-sm" id="btn-player-leave">Esci</button>
+      </div>
+
+      <div id="p-wait" class="card">
+        <h2>In attesa dei giocatori…</h2>
+        <p class="muted">Appena l'arbitro assegnerà i ruoli vedrai subito la tua scheda personaggio.</p>
+        <div id="p-lobby-list"></div>
+      </div>
+
+      <div id="p-card-ready" class="card hidden">
+        <h2 id="p-ready-name"></h2>
+        <p class="muted" id="p-ready-sub" style="margin-top:-4px;"></p>
+        <div id="p-ready-fields" style="margin-top:10px;"></div>
+        <p class="muted" style="margin-top:12px;">In attesa che l'arbitro prema <strong>Avvia Partita</strong> per inviare la storia…</p>
+      </div>
+
+      <div id="p-play" class="hidden">
+        <div class="card">
+          <h3>La Storia</h3>
+          <div id="p-story-box" class="intro-box"></div>
+        </div>
+        <div class="action-grid">
+          <button class="btn-dark big-btn" id="btn-open-sheet">🎭 Scheda Personaggio</button>
+          <button class="btn-dark big-btn" id="btn-open-notes">📝 Taccuino</button>
+          <button class="btn-gold big-btn" id="btn-open-qr">📷 Leggi QR</button>
+        </div>
+      </div>
+
+      <div id="p-accusal" class="card hidden">
+        <h2>Fase Finale — La tua Accusa</h2>
+        <p class="muted">Scrivi chi è il colpevole e perché lo ha fatto.</p>
+        <label>Colpevole presunto</label>
+        <select id="acc-name"></select>
+        <label>Perché lo ha fatto?</label>
+        <textarea id="acc-reason" rows="3" placeholder="Movente, orari, contraddizioni…"></textarea>
+        <button class="btn-gold" id="btn-send-accusal">Invia Accusa</button>
+      </div>
+
+      <div id="p-verdict" class="card hidden">
+        <h2>Verdetto &amp; Tutte le Accuse</h2>
+        <div id="p-verdict-box" class="intro-box"></div>
+        <h3 style="margin-top:14px;">Accuse del tavolo</h3>
+        <div id="p-accuses-list"></div>
+      </div>
+    </div>
+
+    <!-- ARBITRO -->
+    <div id="view-admin" class="hidden">
+      <div class="room-pill">
+        <span>ARBITRO · <strong id="a-room-code" style="color:var(--brass)"></strong> (<span id="a-phase">lobby</span>)</span>
+        <button class="btn-dark btn-sm" id="btn-admin-leave">Esci</button>
+      </div>
+
+      <div class="card">
+        <h3>Giocatori connessi (<span id="a-count">0</span>)</h3>
+        <div id="a-players-list"></div>
+        <button class="btn-dark" id="btn-draw">1. Assegna Ruoli (mostra schede)</button>
+        <button class="btn-gold" id="btn-start-story">2. Avvia Partita (invia storia)</button>
+        <div class="row">
+          <button class="btn-green" id="btn-open-accusal">3. Fase Finale</button>
+          <button class="btn-red" id="btn-reset-room">Reset Stanza</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Kit Stampa (PDF QR + Targhette)</h3>
+        <a class="link-btn btn-dark" href="stampa.html" target="_blank">Apri stampa.html</a>
+        <button class="btn-dark" type="button" id="btn-open-guide-admin">Istruzioni rapide per la serata</button>
+      </div>
+
+      <div id="a-verdict-card" class="card hidden">
+        <h3>Soluzione &amp; Tutte le Accuse</h3>
+        <div id="a-verdict-box" class="intro-box"></div>
+        <div id="a-accuses-list" style="margin-top:10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pulsante laterale Indizi/Chat con badge numerico -->
+  <button id="btn-side-drawer" class="side-tab hidden">
+    <span id="side-badge" class="side-badge hidden">0</span>
+    INDIZI &amp; CHAT
+  </button>
+
+  <!-- Drawer laterale -->
+  <div id="drawer-bg" class="drawer-bg">
+    <div class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;">Indizi &amp; Notifiche</h3>
+        <button class="btn-dark btn-sm" id="btn-close-drawer">Chiudi</button>
+      </div>
+      <div id="drawer-clues-list"><p class="muted">Nessun indizio ancora letto.</p></div>
+    </div>
+  </div>
+
+  <!-- Modal Guida / Stampa -->
+  <div id="modal-guide" class="modal-bg">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="margin:0;">Guida Rapida</h2>
+        <button class="btn-dark btn-sm" data-close="modal-guide">Chiudi</button>
+      </div>
+      <div style="margin-top:12px;">
+        <div class="field"><strong>1. Stampa il kit</strong>Apri <code>stampa.html</code>, inserisci l'URL pubblico dell'app (riga 24 o dal campo in alto), aggiorna i QR e stampa/salva il PDF con targhette e cartellini.</div>
+        <div class="field"><strong>2. Apri la stanza</strong>Nella Console Arbitro genera un codice stanza univoco (es. <code>BURL84</code>) e scegli un PIN personale. Comunica solo il codice ai giocatori.</div>
+        <div class="field"><strong>3. Avvio</strong>Quando tutti sono entrati, premi <em>1. Assegna Ruoli</em> per mostrare le schede, poi <em>2. Avvia Partita</em> per inviare la storia.</div>
+        <div class="field"><strong>4. Chiusura</strong>Premi <em>3. Fase Finale</em> per raccogliere le accuse; al completamento appaiono tutte le risposte e la soluzione.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Scheda -->
+  <div id="modal-sheet" class="modal-bg">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="margin:0;" id="m-sheet-name"></h2>
+        <button class="btn-dark btn-sm" data-close="modal-sheet">Chiudi</button>
+      </div>
+      <p class="muted" id="m-sheet-sub" style="margin-top:2px;"></p>
+      <div id="m-sheet-fields" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- Modal Taccuino -->
+  <div id="modal-notes" class="modal-bg">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="margin:0;">Taccuino</h2>
+        <button class="btn-dark btn-sm" data-close="modal-notes">Chiudi</button>
+      </div>
+      <textarea id="p-notes" rows="9" style="margin-top:12px;" placeholder="Scrivi qui appunti, orari, sospetti…"></textarea>
+    </div>
+  </div>
+
+  <!-- Modal Lettore QR -->
+  <div id="modal-qr" class="modal-bg">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="margin:0;">Leggi QR</h2>
+        <button class="btn-dark btn-sm" id="btn-close-qr">Chiudi</button>
+      </div>
+      <div id="qr-reader" style="margin-top:12px;width:100%;"></div>
+      <p class="muted" id="qr-status" style="margin-top:8px;">Inquadra il cartellino QR dell'oggetto.</p>
+
+      <div class="manual-qr">
+        <span class="muted">Codice oggetto (se la camera non va)</span>
+        <div class="manual-row">
+          <input id="qr-manual-input" list="qr-items-list" placeholder="es. taccuino" autocomplete="off" />
+          <button class="btn-dark btn-sm" id="btn-qr-manual">Leggi</button>
+        </div>
+        <datalist id="qr-items-list">
+          <option value="microcamera"></option>
+          <option value="taccuino"></option>
+          <option value="cassaforte"></option>
+          <option value="bicchiere"></option>
+          <option value="spartito"></option>
+          <option value="fioraio"></option>
+          <option value="bourbon"></option>
+          <option value="biglietto"></option>
+        </datalist>
+      </div>
+
+      <div id="qr-result" class="hidden" style="margin-top:10px;">
+        <div id="qr-result-box" class="clue-item"></div>
+        <button class="btn-red hidden" id="btn-qr-hide">Occulta questo indizio (max 2)</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import { getDatabase, ref, set, get, push, update, onValue, child, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA4VEV7a1Cx_kM4HZ1KGNFs58scgR_C9is",
+      authDomain: "jazz-e-confidenze.firebaseapp.com",
+      databaseURL: "https://jazz-e-confidenze-default-rtdb.firebaseio.com",
+      projectId: "jazz-e-confidenze",
+      storageBucket: "jazz-e-confidenze.firebasestorage.app",
+      messagingSenderId: "1032356987500",
+      appId: "1:1032356987500:web:5440859065d08725dc8e49",
+      measurementId: "G-BWPXCZME25"
+    };
+    const db = getDatabase(initializeApp(firebaseConfig));
+
+    const MAX_DISABLES = 2;
+    const INTRO_TEXT = "Autunno 1940, Burlington (Vermont). Siete ospiti nella villa del Colonnello Arthur Sterling per una cena tra jazz, cocktail e vecchi conti in sospeso. Prima del dolce, Richard Vance viene trovato privo di sensi nello Studio, accanto alla cassaforte socchiusa. L'orario narrativo del delitto è tra le 21:00 e le 21:10.";
+    const SOLUTION_TEXT = "Colpevole: Celeste Vance (in 8 giocatori, Carlo Moretti è il complice senza tasto Occulta). La cassaforte non è stata svuotata (niente rapina). Celeste sostiene di essere rimasta al grammofono, ma Clara (21:05 vuoto) e Iris (assenza notata) la smentiscono; il fazzoletto con polvere metallica e il rossetto sul bicchiere chiudono il cerchio.";
+
+    const HOUSE_ITEMS = [
+      { id: "microcamera", label: "Microcamera (Studio)", lockable: true, clue: "Rullino parziale sul dossier: l'obiettivo era il file, non il denaro." },
+      { id: "taccuino", label: "Taccuino (Veranda)", lockable: true, clue: "Annota un movimento rapido verso lo Studio intorno alle 21:05." },
+      { id: "cassaforte", label: "Verbale Cassaforte (Studio)", lockable: false, clue: "La cassaforte non è stata svuotata: banconote e titoli sono intatti." },
+      { id: "bicchiere", label: "Bicchiere e fazzoletto (Soglia)", lockable: false, clue: "Rossetto scuro sul bicchiere e polvere metallica vicino alla soglia." },
+      { id: "spartito", label: "Spartito swing (Salotto)", lockable: true, clue: "Solo colore: dedica firmata di un musicista di Burlington." },
+      { id: "fioraio", label: "Ricevuta fioraio (Ingresso)", lockable: true, clue: "Conferma solo la consegna dei centrotavola per la cena." },
+      { id: "bourbon", label: "Bottiglia di bourbon (Credenza)", lockable: true, clue: "Vance beveva prima delle 21:00; nessun elemento sull'autore." },
+      { id: "biglietto", label: "Biglietto del treno (Corridoio)", lockable: true, clue: "Arrivo del pomeriggio: non legato alla finestra 21:00–21:10." }
+    ];
+
+    const ROLES = [
+      { id: "arthur", sex: "M", pool6: true, roleKind: "innocent", name: "Colonnello Arthur Sterling", sub: "Padrone di casa", bg: "Impostato, orgoglioso, teso per l'immagine della tenuta.", alibi: "20:15 in Studio con Vance; 21:05 in Veranda a fumare.", knows: "La cassaforte non è stata svuotata.", saw: "Alle 21:15 lo sportello era accostato senza sfondamenti.", secret: "Hai spostato una busta prima dell'antipasto.", mission: "Evita lo scandalo senza accusare Julian a vuoto." },
+      { id: "julian", sex: "M", pool6: true, roleKind: "innocent", name: "Julian Sterling", sub: "Fratello schivo", bg: "Nervoso e sulla difensiva all'ombra del Colonnello.", alibi: "20:50 in Camera; 21:05 in Cucina per il ghiaccio.", knows: "Esiste una vecchia lettera sulla governante.", saw: "Clic metallico dallo Studio intorno alle 21:05.", secret: "La lettera espone te a un ricatto, non prova l'omicidio.", mission: "Proteggi il cassetto e chiarisci i tuoi orari." },
+      { id: "carlo", sex: "M", pool6: false, roleKind: "accomplice", name: "Carlo Moretti", sub: "Imprenditore", bg: "Ex re dei locali, sornione, abituato a trattare sul filo.", alibi: "20:30–21:15 al bancone o in Salotto.", knows: "Celeste aveva bisogno di far sparire un dossier.", saw: "Celeste si è allontanata dal tavolo (niente orario esatto).", secret: "Se salta l'accordo perdi una copertura economica.", mission: "Copri una volta a parole Celeste (niente tasto Occulta)." },
+      { id: "bauer", sex: "M", pool6: true, roleKind: "innocent", name: "Hans Bauer", sub: "Ispettore", bg: "Metodico e asciutto, legge ogni frase come un verbale.", alibi: "20:45 all'ingresso; 21:05 nel corridoio.", knows: "Nessuna rapina sulla cassa.", saw: "Rossetto scuro sul bicchiere nello Studio.", secret: "Hai un fascicolo aperto su un ospite.", mission: "Incrocia almeno due orari e un oggetto." },
+      { id: "celeste", sex: "F", pool6: true, roleKind: "culprit", name: "Celeste Vance", sub: "Cantante", bg: "Magnetica e calcolatrice, gestisce sguardi e bugie.", alibi: "Dichiara di essere sempre stata in Salotto al grammofono.", knows: "Vance aveva una copia del dossier.", saw: "Sei entrata nello Studio tra 21:00 e 21:10.", secret: "Sei tu la colpevole.", mission: "Disattiva al massimo 2 QR (mai i non disattivabili)." },
+      { id: "clara", sex: "F", pool6: true, roleKind: "innocent", name: "Clara Sterling", sub: "Consorte", bg: "Attenta alle apparenze ma tutt'altro che ingenua.", alibi: "20:30 in Salotto; 21:00 in Cucina con Nora.", knows: "La combinazione gira in casa da anni.", saw: "Alle 21:05 la zona del grammofono era vuota.", secret: "Hai coperto un piccolo ammanco domestico in passato.", mission: "Fai emergere la crepa nell'alibi di Celeste." },
+      { id: "nora", sex: "F", pool6: true, roleKind: "innocent", name: "Nora Gallagher", sub: "Cameriera", bg: "Discreta, con memoria per i dettagli fuori posto.", alibi: "Dalle 21:00 in Cucina con Clara.", knows: "Clara era davvero in Cucina con te.", saw: "Fazzoletto con polvere metallica vicino alla soglia.", secret: "Hai accettato il servizio per fare domande sul passato.", mission: "Collega il fazzoletto alla finestra 21:00–21:10." },
+      { id: "iris", sex: "F", pool6: false, roleKind: "innocent", name: "Iris Beaumont", sub: "Fotografa", bg: "Curiosa e rapida, usa la macchina per muoversi.", alibi: "20:40 e 21:10 in Salotto.", knows: "La cassaforte non è stata ripulita.", saw: "Alle 21:05 Celeste non era dov'era all'inizio.", secret: "Hai lastre non autorizzate.", mission: "Metti in fila foto, orari e oggetti." }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const state = { mode: null, roomCode: null, playerId: null, roomData: null, lastClueCount: 0, seenClueCount: 0, drawerOpen: false, html5Qr: null, currentQrItem: null };
+    $("acc-name").innerHTML = ROLES.map(r => `<option value="${r.name}">${r.name}</option>`).join("");
+
+    function generateRoomCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let out = "";
+      for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+    $("btn-gen-code").onclick = () => { $("admin-code").value = generateRoomCode(); };
+
+    function toast(title, msg) {
+      const t = $("toast");
+      t.innerHTML = `<strong>${title}</strong><div style="margin-top:3px;font-size:0.9rem">${msg}</div>`;
+      t.style.display = "block"; clearTimeout(window.__tt); window.__tt = setTimeout(() => { t.style.display = "none"; }, 5000);
+    }
+    function showView(v) { ["entry","player","admin"].forEach(x => $(`view-${x}`).classList.toggle("hidden", x !== v)); }
+    function shuffle(arr) { const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+    function roleFieldsHtml(r) {
+      return `
+        <div class="field"><strong>Background</strong>${r.bg}</div>
+        <div class="field"><strong>Alibi</strong>${r.alibi}</div>
+        <div class="field"><strong>Cosa sai</strong>${r.knows}</div>
+        <div class="field"><strong>Cosa hai visto</strong>${r.saw}</div>
+        <div class="field"><strong>Segreto (non rivelare)</strong>${r.secret}</div>
+        <div class="field"><strong>Missione</strong>${r.mission}</div>`;
+    }
+
+    function updateBadge(totalClues) {
+      const badge = $("side-badge");
+      if (state.drawerOpen) state.seenClueCount = totalClues;
+      const unread = Math.max(0, totalClues - state.seenClueCount);
+      badge.textContent = unread > 9 ? "9+" : String(unread);
+      badge.classList.toggle("hidden", unread === 0);
+    }
+
+    $("btn-join").onclick = async () => {
+      const code = $("join-code").value.trim().toUpperCase(), name = $("join-name").value.trim(), sex = $("join-sex").value;
+      if (!code || !name) return toast("Attenzione", "Inserisci codice stanza e nome.");
+      if (!(await get(child(ref(db), `rooms/${code}/meta`))).exists()) return toast("Stanza assente", "L'arbitro deve prima aprire " + code);
+      const saved = JSON.parse(localStorage.getItem("jazz_session") || "{}");
+      const pid = (saved.roomCode === code && saved.playerId) ? saved.playerId : "p_" + Math.random().toString(36).slice(2,9);
+      await set(ref(db, `rooms/${code}/players/${pid}`), { name, sex, alive: true, roleId: null, isAdminPlayer: false });
+      localStorage.setItem("jazz_session", JSON.stringify({ mode:"player", roomCode:code, playerId:pid, name }));
+      enterPlayer(code, pid, name);
+    };
+
+    $("btn-admin-open").onclick = async () => {
+      const code = $("admin-code").value.trim().toUpperCase();
+      const pin = $("admin-pin").value.trim();
+      const format = Number($("admin-format").value);
+      const adminPlays = $("admin-plays").checked;
+      if (!code) return toast("Codice mancante", "Inserisci o genera un codice stanza.");
+      if (!pin) return toast("PIN mancante", "Scegli un PIN per gestire la stanza.");
+      const mRef = ref(db, `rooms/${code}/meta`), snap = await get(mRef);
+      if (!snap.exists()) await set(mRef, { phase:"lobby", format, adminPin:pin, introSent:false });
+      else if (snap.val().adminPin !== pin) return toast("PIN errato", "Controlla il PIN scelto per questa stanza.");
+      if (adminPlays) {
+        await set(ref(db, `rooms/${code}/players/admin_player`), { name:"Arbitro (in gioco)", sex:"M", alive:true, roleId:null, isAdminPlayer:true });
+      }
+      localStorage.setItem("jazz_session", JSON.stringify({ mode:"admin", roomCode:code, adminPlays }));
+      enterAdmin(code);
+    };
+
+    function enterPlayer(code, pid, name) {
+      state.mode="player"; state.roomCode=code; state.playerId=pid;
+      state.seenClueCount = Number(localStorage.getItem(`jazz_seen_${code}_${pid}`) || "0");
+      $("p-room-code").textContent=code; $("p-player-name").textContent=name; showView("player");
+      const nk = `jazz_notes_${code}_${pid}`;
+      $("p-notes").value = localStorage.getItem(nk) || "";
+      $("p-notes").oninput = () => localStorage.setItem(nk, $("p-notes").value);
+      onValue(ref(db, `rooms/${code}`), (s) => { if (s.exists()) { state.roomData = s.val(); renderPlayer(); } });
+    }
+
+    function enterAdmin(code) {
+      state.mode="admin"; state.roomCode=code; $("a-room-code").textContent=code; showView("admin");
+      onValue(ref(db, `rooms/${code}`), (s) => { if (s.exists()) { state.roomData = s.val(); renderAdmin(); } });
+    }
+
+    function renderPlayer() {
+      const d = state.roomData || {}, meta = d.meta || {}, players = d.players || {}, me = players[state.playerId];
+      if (!me) return;
+      const phase = meta.phase || "lobby";
+      const hasRole = Boolean(me.roleId);
+      const role = hasRole ? ROLES.find(r => r.id === me.roleId) : null;
+
+      $("p-lobby-list").innerHTML = Object.values(players).map(p => `<div class="field" style="padding:4px 0;">${p.name} (${p.sex})</div>`).join("");
+      $("p-wait").classList.toggle("hidden", hasRole);
+      $("p-card-ready").classList.toggle("hidden", !(hasRole && phase === "assigned"));
+      $("p-play").classList.toggle("hidden", !(hasRole && phase === "playing"));
+      $("p-accusal").classList.toggle("hidden", phase !== "accusal");
+      $("p-verdict").classList.toggle("hidden", phase !== "verdict");
+      $("btn-side-drawer").classList.toggle("hidden", !(hasRole && (phase === "playing" || phase === "accusal" || phase === "verdict")));
+
+      if (role) {
+        $("p-ready-name").textContent = role.name;
+        $("p-ready-sub").textContent = role.sub;
+        $("p-ready-fields").innerHTML = roleFieldsHtml(role);
+        $("m-sheet-name").textContent = role.name;
+        $("m-sheet-sub").textContent = role.sub;
+        $("m-sheet-fields").innerHTML = roleFieldsHtml(role);
+      }
+      if (phase === "playing") $("p-story-box").textContent = INTRO_TEXT;
+
+      const clues = Object.values(d.clues || {}).filter(c => !c.suppressed && (c.type === "broadcast" || c.targetPlayerId === state.playerId)).sort((a,b) => b.createdAt - a.createdAt);
+      if (clues.length > state.lastClueCount && state.lastClueCount > 0) toast("Nuovo indizio", clues[0].text);
+      state.lastClueCount = clues.length;
+      $("drawer-clues-list").innerHTML = clues.length ? clues.map(c => `<div class="clue-item">${c.text}</div>`).join("") : `<p class="muted">Nessun indizio ancora letto.</p>`;
+      updateBadge(clues.length);
+
+      if (phase === "verdict") {
+        $("p-verdict-box").textContent = SOLUTION_TEXT;
+        const accs = Object.values(d.accuses || {});
+        $("p-accuses-list").innerHTML = accs.map(a => `<div class="clue-item"><strong>${a.name}</strong> accusa <strong>${a.accused}</strong><div class="muted" style="margin-top:4px">${a.reason}</div></div>`).join("");
+      }
+    }
+
+    function renderAdmin() {
+      const d = state.roomData || {}, meta = d.meta || {}, players = d.players || {}, list = Object.entries(players);
+      $("a-phase").textContent = meta.phase || "lobby"; $("a-count").textContent = list.length;
+      $("a-players-list").innerHTML = list.map(([,p]) => `<div class="field" style="display:flex;justify-content:space-between;"><span>${p.name} (${p.sex})</span><span class="muted">${ROLES.find(r=>r.id===p.roleId)?.name || "In attesa"}</span></div>`).join("") || `<p class="muted">Nessun giocatore.</p>`;
+      const showV = (meta.phase === "verdict");
+      $("a-verdict-card").classList.toggle("hidden", !showV);
+      if (showV) {
+        $("a-verdict-box").textContent = SOLUTION_TEXT;
+        const accs = Object.values(d.accuses || {});
+        $("a-accuses-list").innerHTML = accs.map(a => `<div class="clue-item"><strong>${a.name}</strong> accusa <strong>${a.accused}</strong><div class="muted" style="margin-top:4px">${a.reason}</div></div>`).join("");
+      }
+    }
+
+    $("btn-draw").onclick = async () => {
+      const d = state.roomData || {}, players = d.players || {}, format = Number(d.meta?.format || 8);
+      const pool = shuffle(format === 6 ? ROLES.filter(r => r.pool6) : ROLES);
+      const mPool = pool.filter(r => r.sex === "M"), fPool = pool.filter(r => r.sex === "F");
+      const upd = {};
+      Object.entries(players).forEach(([id,p]) => {
+        let pick = (p.sex === "M" ? mPool.pop() : fPool.pop()) || mPool.pop() || fPool.pop();
+        if (p.isAdminPlayer && pick?.roleKind === "culprit") pick = ROLES.find(r => r.roleKind === "innocent" && r.sex === p.sex) || ROLES.find(r => r.roleKind === "innocent");
+        upd[`rooms/${state.roomCode}/players/${id}/roleId`] = pick ? pick.id : null;
+      });
+      upd[`rooms/${state.roomCode}/meta/phase`] = "assigned";
+      await update(ref(db), upd);
+      toast("Ruoli assegnati", "Tutti vedono ora la loro scheda personaggio.");
+    };
+
+    $("btn-start-story").onclick = async () => {
+      await update(ref(db, `rooms/${state.roomCode}/meta`), { phase:"playing", introSent:true });
+      await push(ref(db, `rooms/${state.roomCode}/clues`), { text:INTRO_TEXT, type:"broadcast", suppressed:false, createdAt:Date.now() });
+      toast("Partita avviata", "Storia inviata a tutti i giocatori.");
+    };
+
+    $("btn-open-accusal").onclick = async () => {
+      await update(ref(db, `rooms/${state.roomCode}/meta`), { phase:"accusal" });
+      toast("Fase finale aperta", "Tutti possono inviare nome e perché.");
+    };
+
+    $("btn-send-accusal").onclick = async () => {
+      const accused = $("acc-name").value, reason = $("acc-reason").value.trim();
+      if (!reason) return toast("Attenzione", "Scrivi perché lo ha fatto.");
+      const me = state.roomData?.players?.[state.playerId];
+      await set(ref(db, `rooms/${state.roomCode}/accuses/${state.playerId}`), { name: me?.name || "Giocatore", accused, reason, sentAt: Date.now() });
+      const totalPlayers = Object.keys(state.roomData?.players || {}).length;
+      const totalAccuses = Object.keys((await get(ref(db, `rooms/${state.roomCode}/accuses`))).val() || {}).length;
+      if (totalAccuses >= totalPlayers && totalPlayers > 0) {
+        await update(ref(db, `rooms/${state.roomCode}/meta`), { phase:"verdict" });
+        await push(ref(db, `rooms/${state.roomCode}/clues`), { text:SOLUTION_TEXT, type:"broadcast", suppressed:false, createdAt:Date.now() });
+      }
+      toast("Accusa inviata", "In attesa del verdetto collettivo.");
+    };
+
+    $("btn-reset-room").onclick = async () => {
+      if (!confirm("Azzerare giocatori, indizi, oggetti e accuse?")) return;
+      await update(ref(db), {
+        [`rooms/${state.roomCode}/players`]: null,
+        [`rooms/${state.roomCode}/clues`]: null,
+        [`rooms/${state.roomCode}/items`]: null,
+        [`rooms/${state.roomCode}/accuses`]: null,
+        [`rooms/${state.roomCode}/meta/phase`]: "lobby",
+        [`rooms/${state.roomCode}/meta/introSent`]: false
+      });
+      toast("Stanza azzerata", "Pronta per una nuova partita.");
+    };
+
+    async function handleQrItem(rawValue) {
+      let itemId = (rawValue || "").trim().toLowerCase();
+      try {
+        const u = new URL(rawValue);
+        if (u.searchParams.get("item")) itemId = u.searchParams.get("item").trim().toLowerCase();
+      } catch {}
+      const it = HOUSE_ITEMS.find(x => x.id === itemId);
+      if (!it) return toast("QR non valido", "Codice oggetto non riconosciuto.");
+      const snap = await get(ref(db, `rooms/${state.roomCode}/items/${itemId}`));
+      if (snap.val()?.disabledByCulprit) {
+        $("qr-result-box").textContent = `${it.label}: questo indizio è stato occultato.`;
+        $("btn-qr-hide").classList.add("hidden");
+      } else {
+        $("qr-result-box").textContent = `${it.label}: ${it.clue}`;
+        await push(ref(db, `rooms/${state.roomCode}/clues`), { itemId, text:`${it.label}: ${it.clue}`, type:"targeted", targetPlayerId:state.playerId, suppressed:false, createdAt:Date.now() });
+        const me = state.roomData?.players?.[state.playerId];
+        const role = ROLES.find(r => r.id === me?.roleId);
+        const disabledCount = Object.values(state.roomData?.items || {}).filter(x => x?.disabledByCulprit).length;
+        state.currentQrItem = itemId;
+        $("btn-qr-hide").classList.toggle("hidden", !(role?.roleKind === "culprit" && it.lockable && disabledCount < MAX_DISABLES));
+      }
+      $("qr-result").classList.remove("hidden");
+    }
+
+    $("btn-qr-manual").onclick = () => {
+      const val = $("qr-manual-input").value;
+      if (!val.trim()) return toast("Attenzione", "Inserisci un codice oggetto.");
+      handleQrItem(val);
+    };
+
+    $("btn-qr-hide").onclick = async () => {
+      const id = state.currentQrItem; if (!id) return;
+      const res = await runTransaction(ref(db, `rooms/${state.roomCode}/items`), (curr) => {
+        const cur = curr || {};
+        if (Object.values(cur).filter(x => x?.disabledByCulprit).length >= MAX_DISABLES || cur[id]?.disabledByCulprit) return;
+        cur[id] = { disabledByCulprit:true, disabledBy:state.playerId, disabledAt:Date.now() };
+        return cur;
+      });
+      if (!res.committed) return toast("Limite raggiunto", "Hai già usato le 2 disattivazioni.");
+      const clues = state.roomData?.clues || {}, upd = {};
+      Object.entries(clues).forEach(([cid,c]) => { if (c.itemId === id) upd[`rooms/${state.roomCode}/clues/${cid}/suppressed`] = true; });
+      await update(ref(db), upd);
+      $("btn-qr-hide").classList.add("hidden");
+      toast("Occultato", "Indizio disattivato per tutti.");
+    };
+
+    // Modali e Drawer
+    $("btn-open-sheet").onclick = () => $("modal-sheet").classList.add("open");
+    $("btn-open-notes").onclick = () => $("modal-notes").classList.add("open");
+    $("btn-open-guide-entry").onclick = () => $("modal-guide").classList.add("open");
+    $("btn-open-guide-admin").onclick = () => $("modal-guide").classList.add("open");
+    $("btn-side-drawer").onclick = () => {
+      state.drawerOpen = true;
+      state.seenClueCount = state.lastClueCount;
+      localStorage.setItem(`jazz_seen_${state.roomCode}_${state.playerId}`, String(state.seenClueCount));
+      updateBadge(state.lastClueCount);
+      $("drawer-bg").classList.add("open");
+    };
+    $("btn-close-drawer").onclick = () => {
+      state.drawerOpen = false;
+      $("drawer-bg").classList.remove("open");
+    };
+    document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => $(b.dataset.close).classList.remove("open"));
+
+    $("btn-open-qr").onclick = () => {
+      $("qr-result").classList.add("hidden");
+      $("qr-manual-input").value = "";
+      $("modal-qr").classList.add("open");
+      if (!state.html5Qr) state.html5Qr = new Html5Qrcode("qr-reader");
+      state.html5Qr.start({ facingMode:"environment" }, { fps:10, qrbox:220 }, (text) => {
+        state.html5Qr.stop().catch(()=>{});
+        handleQrItem(text);
+      }, () => {}).catch(() => { $("qr-status").textContent = "Fotocamera non disponibile: usa il campo codice qui sotto."; });
+    };
+    $("btn-close-qr").onclick = () => {
+      if (state.html5Qr) state.html5Qr.stop().catch(()=>{});
+      $("modal-qr").classList.remove("open");
+    };
+
+    const logout = () => { localStorage.removeItem("jazz_session"); location.reload(); };
+    $("btn-player-leave").onclick = logout; $("btn-admin-leave").onclick = logout;
+
+    const saved = JSON.parse(localStorage.getItem("jazz_session") || "null");
+    if (saved?.mode === "admin" && saved.roomCode) enterAdmin(saved.roomCode);
+    else if (saved?.mode === "player" && saved.roomCode && saved.playerId) enterPlayer(saved.roomCode, saved.playerId, saved.name || "Giocatore");
+  </script>
+</body>
+</html>
