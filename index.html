@@ -422,6 +422,35 @@
         <button class="btn-dark" type="button" id="btn-open-guide-admin">Istruzioni rapide per la serata</button>
       </div>
 
+      <div class="card">
+        <details>
+          <summary style="cursor:pointer;font-weight:700;letter-spacing:0.03em;padding:2px 0;">
+            Regole &amp; Imprevisti (solo Arbitro)
+          </summary>
+          <div style="margin-top:12px;">
+            <div class="field">
+              <strong>Setup rapido (8 QR da piazzare)</strong>
+              Studio: Microcamera, Verbale Cassaforte · Soglia: Bicchiere e fazzoletto · Veranda: Taccuino · Salotto: Spartito swing · Ingresso: Ricevuta fioraio · Credenza: Bottiglia di bourbon · Corridoio: Biglietto del treno.
+            </div>
+            <div class="field">
+              <strong>Regola chiave: 6 vs 8 giocatori</strong>
+              In 6 giocatori non ci sono Carlo Moretti e Iris Beaumont (nessun complice). In 8 giocatori, <em>Carlo Moretti</em> è il complice ma <strong>non ha il tasto Occulta</strong>: copre la colpevole solo a parole.
+            </div>
+            <div class="field">
+              <strong>Disattivazioni QR (max 2)</strong>
+              Solo il colpevole (<em>Celeste Vance</em>) può occultare fino a <strong>2 QR</strong> tra quelli disattivabili. <em>Verbale Cassaforte</em> e <em>Bicchiere e fazzoletto</em> non sono mai occultabili.
+            </div>
+            <div class="field">
+              <strong>Imprevisti al tavolo</strong>
+              • <em>Fotocamera bloccata:</em> usa il campo manuale nel modal QR con l'ID oggetto (es. <code>taccuino</code>, <code>microcamera</code>).<br />
+              • <em>Pagina ricaricata / uscita accidentale:</em> il browser conserva la sessione locale; il giocatore rientra automaticamente nella stessa stanza.<br />
+              • <em>Giocatore in ritardo dopo il sorteggio:</em> se premi di nuovo <em>Assegna Ruoli</em> rimescoli tutti; se sei già in gioco, fallo affiancare a un altro partecipante.<br />
+              • <em>Arbitro in gioco:</em> se hai lasciato spuntata la partecipazione, l'app ti assegna sempre un ruolo non-colpevole.
+            </div>
+          </div>
+        </details>
+      </div>
+
       <div id="a-verdict-card" class="card hidden">
         <h3>Soluzione &amp; Tutte le Accuse</h3>
         <div id="a-verdict-box" class="intro-box"></div>
@@ -684,8 +713,13 @@
     function renderAdmin() {
       const d = state.roomData || {}, meta = d.meta || {}, players = d.players || {}, list = Object.entries(players);
       $("a-phase").textContent = meta.phase || "lobby"; $("a-count").textContent = list.length;
-      $("a-players-list").innerHTML = list.map(([,p]) => `<div class="field" style="display:flex;justify-content:space-between;"><span>${p.name} (${p.sex})</span><span class="muted">${ROLES.find(r=>r.id===p.roleId)?.name || "In attesa"}</span></div>`).join("") || `<p class="muted">Nessun giocatore.</p>`;
       const showV = (meta.phase === "verdict");
+      $("a-players-list").innerHTML = list.map(([,p]) => {
+        let roleLabel = "In attesa";
+        if (showV) roleLabel = ROLES.find(r => r.id === p.roleId)?.name || "In attesa";
+        else if (p.roleId) roleLabel = "Assegnato";
+        return `<div class="field" style="display:flex;justify-content:space-between;"><span>${p.name} (${p.sex})</span><span class="muted">${roleLabel}</span></div>`;
+      }).join("") || `<p class="muted">Nessun giocatore.</p>`;
       $("a-verdict-card").classList.toggle("hidden", !showV);
       if (showV) {
         $("a-verdict-box").textContent = SOLUTION_TEXT;
